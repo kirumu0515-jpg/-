@@ -1,0 +1,288 @@
+.container-box {
+
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+}
+
+
+
+.menu-cluster {
+  /* フレックスボックスコンテキスト */
+  display: flex;
+  /* 折り返しを有効 */
+  flex-wrap: wrap;
+  /* スペース設定 */
+  gap: var(--space, 1.5rem);
+
+  /* 主軸の位置揃えyオプションy */
+  justify-content: space-between;
+  align-items: center;
+
+  color: #ffffff;
+}
+
+
+
+
+.stack {
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+
+}
+
+
+
+.stack>*+* {
+  /* 隣接セレクタを使用して2番目以降の子要素にマージンを追加 */
+  margin-top: 1.5rem;
+}
+
+.stack-small>*+* {
+  margin-top: 0.5rem;
+  /* Stackよりも小さいマージンを設定する変形 */
+}
+
+.cover {
+  /* 縦方向に画面を覆うレイアウト
+       - フレックスを使用
+       - 最小高さを設定 */
+  display: flex;
+  flex-direction: column;
+  min-height: 30vh;
+  padding: 1.5rem;
+  margin-bottom: 5rem;
+
+}
+
+.cover>* {
+  /* 中央に配置するスタイル */
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.sidebar {
+  /* サイドバーレイアウト
+       - フレックスボックスを使用
+       - 一方の要素が固定幅、もう一方が可変幅 */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+
+}
+
+.sidebar> :first-child {
+  /* 最初の子要素（サイドバー部分）のスタイル */
+  flex-grow: 1;
+}
+
+.sidebar> :last-child {
+  /* 最後の子要素（メイン部分）のスタイル */
+  flex-basis: 0;
+
+
+  /* スペース最大まで拡大する */
+  flex-grow: 999;
+
+  /* 最小幅 これを下回るとシングルカラムになる*/
+  min-width: 60%;
+}
+
+
+
+
+.box {
+  /* コンテンツを囲むボックス
+       - パディングを設定
+       - 背景色を設定
+       - 角丸と影を適用 */
+
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --color-light: #ffffff;
+  --color-dark: #222;
+  color: var(--color-dark);
+  background-color: var(--color-light);
+  padding: 2rem;
+
+
+}
+
+.box * {
+  color: inherit;
+
+}
+
+.box-icon {
+
+
+  border-radius: 8px;
+
+  --color-light: #f5f5f5;
+
+
+
+
+}
+
+
+
+
+.grid {
+  display: grid;
+  grid-gap: 2rem;
+
+  /* カラム設定 */
+  grid-template-columns: repeat(auto-fit,
+      minmax(min(var(--minimum), 100%), 1fr));
+
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+
+
+.card {
+
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+
+
+
+}
+
+.card-inner-box {
+  padding: 1.3rem;
+  height: 140px;
+  /* 固定高さ */
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.icon svg {
+  height: 1.25em;
+  width: 1.25em;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+
+.follow-box {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0.3rem;
+  text-align: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  background-color: #333333;
+
+  font-family: 'Kiwi Maru', serif;
+
+}
+
+.post-box {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-top: 3.3rem;
+  text-align: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  background-color: #333333;
+  margin: auto;
+
+  font-family: 'Kiwi Maru', serif;
+
+}
+
+.category-box {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #fff;
+  margin: 0.3rem;
+  text-align: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  text-align: center;
+  font-family: 'Kiwi Maru', serif;
+  font-weight: 400;
+}
+
+
+
+
+
+
+
+
+.center {
+
+  box-sizing: content-box;
+  /* 親要素のセンタリング */
+  max-width: 40ic;
+  margin-left: auto;
+  margin-right: auto;
+  /* 子要素の揃え */
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+
+}
+
+.cluster-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  text-align: center;
+}
+
+.cluster {
+  display: flex;
+  gap: 1em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.switcher {
+  /* 画面幅に応じてレイアウトを切り替える
+       - フレックスを使用して横並びから縦並びに切り替え */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-right: 3rem;
+  margin-left: 3rem;
+  --threshold: 30rem;
+}
+
+.switcher>* {
+  /* 子要素のフレックス伸縮比を設定 */
+  flex-grow: 1;
+  /* しきい値より画面が小さい場合､ 縦積みにする計算式 */
+  flex-basis: calc((var(--threshold) - 100%) * 999);
+}
